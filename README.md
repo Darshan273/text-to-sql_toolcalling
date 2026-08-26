@@ -10,7 +10,7 @@ An intelligent SQL RAG text-to-SQL system that converts natural language questio
 - [Key Features](#key-features)
 - [Performance Highlights](#performance-highlights)
 - [System Architecture](#system-architecture)
-- [Database Schema](#database-schema)
+- [Database Schema](#Database-Schema)
 - [Demo](#demo)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
@@ -86,11 +86,57 @@ graph TD
 
 ---
 
-## Database Schema
+## 10. Database Schema
 
-Here's the ecommerce database schema used in the demo:
+```mermaid
+erDiagram
+    customers {
+        int customer_id PK
+        string name
+        string email
+        string gender
+        date signup_date
+        string country
+    }
+    orders {
+        int order_id PK
+        int customer_id FK
+        date order_date
+        float total_amount
+        string payment_method
+        string shipping_country
+    }
+    order_items {
+        int order_item_id PK
+        int order_id FK
+        int product_id FK
+        int quantity
+        float unit_price
+    }
+    products {
+        int product_id PK
+        string product_name
+        string category
+        float price
+        int stock_quantity
+        string brand
+    }
+    product_reviews {
+        int review_id PK
+        int product_id FK
+        int customer_id FK
+        int rating
+        string review_text
+        date review_date
+    }
 
-![Database Schema](demo/postgres%20-%20ecommerce%20-%20public.png)
+    customers ||--o{ orders : "places"
+    orders ||--o{ order_items : "contains"
+    products ||--o{ order_items : "ordered in"
+    products ||--o{ product_reviews : "reviewed in"
+    customers ||--o{ product_reviews : "writes"
+```
+
 
 This schema includes:
 - **users** - User account information
